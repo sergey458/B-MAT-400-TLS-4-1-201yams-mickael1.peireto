@@ -53,7 +53,6 @@ def list_dice():
     dice_list = []
     for i in range(1, 6):
         dice_list.append(sys.argv[i])
-    print(dice_list)
     return (dice_list)
 
 def main():
