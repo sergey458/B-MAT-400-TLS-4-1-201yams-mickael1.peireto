@@ -25,8 +25,4 @@ def binomial(n, k):
 ## @return Probability of the binomial distribution
 def binomial_probability(k, n, p):
     s = power(p, k) * power(1-p, n-k) * binomial(n, k)
-    print("number of successes = " + str(k))
-    print("number of trials = " + str(n))
-    print("probability of success = " + str(p))
-    print ("Debug s = " + str(s))
     return s
