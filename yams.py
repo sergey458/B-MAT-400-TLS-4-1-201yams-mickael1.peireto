@@ -12,7 +12,6 @@ from full_calculation import full as full
 from suite_calculation import straight as suite
 from four_calculation import four as carre
 from yams_calculation import yams as yams
-import math
 
 
 def print_help():

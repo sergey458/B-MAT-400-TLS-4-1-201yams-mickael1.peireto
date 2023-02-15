@@ -5,6 +5,12 @@
 ## pair_calculation
 ##
 
+from coef_binomial import binomial_probability
+
+# @brief Function to calculate the probability of a pair and display it
+# @param dice_list List of the dice
+# @param expected Expected value
+# @return nothing
 def pair(dice_list, expected):
     already_good = 0
     already_bad = 0
@@ -17,12 +23,15 @@ def pair(dice_list, expected):
             not_thrown += 1
         else:
             already_bad += 1
+
+    proba = 0
     if already_good >= 2:
         print("Chances to get a " + expected + " pair: 100.00%")
-    else:
-        chance = 1.00
-        range_cnt = not_thrown + already_bad
-        ##Find the chance to get at least (2 - already_good) time the expected value out of range_cnt dice
-        for i in range(0, range_cnt - already_good):
-            chance *= range_cnt / 6
+        return()
+    for j in range(1, 6 - already_good):
+        if j + already_good < 2:
+            pass
+        else:
+            proba += binomial_probability(j, (5 - already_good), 1/6)
+    print("Chances to get a " + expected + " pair: " + str(round(proba * 100, 2)) + "%")
     return()
