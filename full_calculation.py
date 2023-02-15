@@ -5,6 +5,13 @@
 ## full_calculation
 ##
 
+from coef_binomial import binomial_probability
+
+# @brief Function to calculate the probability of a full and display it
+# @param dice_list List of the dice
+# @param expected Expected value for the three of a kind
+# @param expected2 Expected value for the pair
+# @return nothing
 def full(dice_list, expected, expected2):
     already_good = 0
     already_good2 = 0
@@ -22,4 +29,13 @@ def full(dice_list, expected, expected2):
             already_bad += 1
     if already_good == 3 and already_good2 == 2:
         print("Chances to get a " + expected + " full of " + expected2 + ": 100.00%")
+        return()
+    if already_good > 3:
+        not_thrown += already_good - 3
+        already_good = 3
+    if already_good2 > 2:
+        not_thrown += already_good2 - 2
+        already_good2 = 2
+    proba = binomial_probability(5 - already_good - already_good2, 5 - already_good - already_good2, 1/6)
+    print("Chances to get a " + expected + " full of " + expected2 + ": " + str(round(proba * 100, 2)) + "%")
     return()
