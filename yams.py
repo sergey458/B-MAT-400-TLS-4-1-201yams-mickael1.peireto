@@ -55,7 +55,13 @@ def errorhandling():
             return (4)
     for i in list:
         for j in list_nb:
-            if sys.argv[6] == i + j:
+            if i == "straight_":
+                if sys.argv[6] == i + j:
+                    if int(j) >= 5:
+                        return (1)
+                    else:
+                        return (4)
+            elif sys.argv[6] == i + j:
                 return (1)
     for i in list_nb:
         for j in list_nb:
