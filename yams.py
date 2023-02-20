@@ -26,14 +26,45 @@ def print_help():
     print("\td5\tvalue of the fifth die (0 if not thrown)")
     print("\tc\texpected combination")
 
+def print_error_message(error_code):
+    if error_code == 2:
+        print("ERROR: arg number")
+    elif error_code == 3:
+        print("ERROR: arg not digit")
+    elif error_code == 4:
+        print("ERROR: arg not in range")
+    elif error_code == 5:
+        print("ERROR: arg not command")
+    elif error_code == 0:
+        print("", end="")
+
 
 def errorhandling():
+    list = ["pair_", "three_", "four_", "straight_", "yams_"]
+    list_nb = ["1", "2", "3", "4", "5", "6"]
+    special = "full_"
     if len(sys.argv) >= 2 and sys.argv[1] == "-h":
         print_help()
         return (0)
     if len(sys.argv) != 7:
-        return (84)
-    return (1)
+        return (2)
+    for i in range(1, 6):
+        if sys.argv[i].isdigit() is False:
+            return (3)
+        if int(sys.argv[i]) < 0 or int(sys.argv[i]) > 6:
+            return (4)
+    for i in list:
+        for j in list_nb:
+            if sys.argv[6] == i + j:
+                return (1)
+    for i in list_nb:
+        for j in list_nb:
+            if i == j:
+                pass
+            elif sys.argv[6] == special + i + "_" + j:
+                return (1)
+    return (5)
+
 
 def main_yams(dice_list, expected):
     if expected.startswith("pair_"):
@@ -58,6 +89,7 @@ def list_dice():
 def main():
     result_error_handling = errorhandling()
     if result_error_handling != 1:
+        print_error_message(result_error_handling)
         return (result_error_handling)
     main_yams(list_dice(), sys.argv[6])
     return (0)
