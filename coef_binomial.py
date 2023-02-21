@@ -7,6 +7,15 @@
 
 from math import pow as power
 
+# @brief Function to calculate the factorial of a number
+# @param fact Number to calculate the factorial
+# @return Factorial of the number
+def factoriel(fact):
+    if fact == 0:
+        return 1
+    else:
+        return fact * factoriel(fact - 1)
+
 # @brief Function to calculate the binomial coefficient
 # @param n Number of trials
 # @param k Number of successes
