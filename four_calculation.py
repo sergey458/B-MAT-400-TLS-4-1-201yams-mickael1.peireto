@@ -27,12 +27,12 @@ def four(dice_list, expected):
 
     proba = 0
     if already_good >= 4:
-        print("Chances to get a " + expected + " four of a kind: 100.00%")
+        print("Chances to get a " + expected + " four-of-a-kind: 100.00%")
         return()
     for j in range(1, 6 - already_good):
         if j + already_good < 4:
             pass
         else:
             proba += binomial_probability(j, (5 - already_good), 1/6)
-    print("Chances to get a " + expected + " four of a kind: " + str(round(proba * 100, 2)) + "%")
+    print("Chances to get a " + expected + " four-of-a-kind: " + str(round(proba * 100, 2)) + "%")
     return()
