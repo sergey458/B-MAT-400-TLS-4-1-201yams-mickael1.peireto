@@ -96,7 +96,7 @@ def main():
     result_error_handling = errorhandling()
     if result_error_handling != 1:
         print_error_message(result_error_handling)
-        return (result_error_handling)
+        return (84)
     main_yams(list_dice(), sys.argv[6])
     return (0)
 
